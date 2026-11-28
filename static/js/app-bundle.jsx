@@ -371,29 +371,64 @@ window.KitchenComponents.Navigation = (() => {
     }
   ];
 
+  // Short labels for mobile bottom bar
+  const MOBILE_LABELS = {
+    transactions: 'Orders',
+    vendors: 'Vendors',
+    cooks: 'Cooks',
+    analytics: 'Analytics',
+    policy: 'Policy'
+  };
+
   function Navigation({ activePage, onSelectPage, isNavPending = false }) {
     return (
-      <nav
-        className="main-nav-bar"
-        aria-label="Main Navigation"
-        style={{
-          opacity: isNavPending ? 0.8 : 1,
-          transition: 'opacity 0.15s ease'
-        }}
-      >
-        {TABS.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            className={`nav-tab-btn ${activePage === tab.id ? 'active' : ''}`}
-            data-page={tab.id}
-            onClick={() => onSelectPage(tab.id)}
-          >
-            {tab.icon}
-            <span>{tab.label}</span>
-          </button>
-        ))}
-      </nav>
+      React.createElement(React.Fragment, null,
+        // Desktop / tablet top nav bar
+        <nav
+          className="main-nav-bar desktop-nav"
+          aria-label="Main Navigation"
+          style={{
+            opacity: isNavPending ? 0.8 : 1,
+            transition: 'opacity 0.15s ease'
+          }}
+        >
+          {TABS.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              className={`nav-tab-btn ${activePage === tab.id ? 'active' : ''}`}
+              data-page={tab.id}
+              onClick={() => onSelectPage(tab.id)}
+            >
+              {tab.icon}
+              <span>{tab.label}</span>
+            </button>
+          ))}
+        </nav>,
+
+        // Mobile bottom navigation bar
+        <nav
+          className="mobile-bottom-nav"
+          aria-label="Mobile Navigation"
+          style={{
+            opacity: isNavPending ? 0.85 : 1,
+            transition: 'opacity 0.15s ease'
+          }}
+        >
+          {TABS.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              className={`bottom-nav-btn ${activePage === tab.id ? 'active' : ''}`}
+              onClick={() => onSelectPage(tab.id)}
+              aria-label={tab.label}
+            >
+              <span className="bottom-nav-icon">{tab.icon}</span>
+              <span className="bottom-nav-label">{MOBILE_LABELS[tab.id]}</span>
+            </button>
+          ))}
+        </nav>
+      )
     );
   }
 
