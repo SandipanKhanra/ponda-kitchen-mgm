@@ -381,6 +381,30 @@ window.KitchenComponents.Navigation = (() => {
   };
 
   function Navigation({ activePage, onSelectPage, isNavPending = false }) {
+    const mobileBottomNav = (
+      <nav
+        className="mobile-bottom-nav"
+        aria-label="Mobile Navigation"
+        style={{
+          opacity: isNavPending ? 0.85 : 1,
+          transition: 'opacity 0.15s ease'
+        }}
+      >
+        {TABS.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            className={`bottom-nav-btn ${activePage === tab.id ? 'active' : ''}`}
+            onClick={() => onSelectPage(tab.id)}
+            aria-label={tab.label}
+          >
+            <span className="bottom-nav-icon">{tab.icon}</span>
+            <span className="bottom-nav-label">{MOBILE_LABELS[tab.id]}</span>
+          </button>
+        ))}
+      </nav>
+    );
+
     return (
       React.createElement(React.Fragment, null,
         // Desktop / tablet top nav bar
@@ -406,28 +430,9 @@ window.KitchenComponents.Navigation = (() => {
           ))}
         </nav>,
 
-        // Mobile bottom navigation bar
-        <nav
-          className="mobile-bottom-nav"
-          aria-label="Mobile Navigation"
-          style={{
-            opacity: isNavPending ? 0.85 : 1,
-            transition: 'opacity 0.15s ease'
-          }}
-        >
-          {TABS.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              className={`bottom-nav-btn ${activePage === tab.id ? 'active' : ''}`}
-              onClick={() => onSelectPage(tab.id)}
-              aria-label={tab.label}
-            >
-              <span className="bottom-nav-icon">{tab.icon}</span>
-              <span className="bottom-nav-label">{MOBILE_LABELS[tab.id]}</span>
-            </button>
-          ))}
-        </nav>
+        // Portal the mobile bottom nav to document.body so it escapes
+        // the backdrop-filter containing block on .app-top-section
+        window.ReactDOM.createPortal(mobileBottomNav, document.body)
       )
     );
   }
