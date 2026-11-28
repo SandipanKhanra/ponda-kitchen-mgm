@@ -1,6 +1,6 @@
 {
-  "name": "Kitchen Accountability ERP — ISKCON Ponda",
-  "short_name": "Kitchen ERP",
+  "name": "Kitchen Accountability — ISKCON Ponda",
+  "short_name": "Kitchen Oders Mgm",
   "description": "Full-scale Kitchen Management System for ISKCON Ponda — Orders, Vendors, Cooks & Analytics synced with Google Sheets.",
   "start_url": "/",
   "display": "standalone",
