@@ -52,6 +52,12 @@ def read_root():
         return FileResponse(index_path)
     return {"message": "Kitchen Accountability API is running. UI files not found."}
 
+@app.get("/sw.js")
+def service_worker():
+    """Serves the PWA Service Worker from the root scope."""
+    sw_path = os.path.join(STATIC_DIR, "sw.js")
+    return FileResponse(sw_path, media_type="application/javascript")
+
 @app.get("/api/status")
 def get_status():
     """Returns spreadsheet sync mode, current tab, available tabs and metadata."""
