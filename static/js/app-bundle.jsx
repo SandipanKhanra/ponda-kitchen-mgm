@@ -1,4 +1,4 @@
-﻿// =============================================================================
+// =============================================================================
 // Kitchen Accountability ERP - Consolidated App Bundle (React 19)
 // =============================================================================
 
@@ -3983,9 +3983,18 @@ window.KitchenComponents.App = (() => {
     }, [theme]);
 
     // -------------------------------------------------------------------------
-    // Global Navigation & Tab State
+    // Global Navigation & Tab State  (Hash-Based Routing for Back Button)
     // -------------------------------------------------------------------------
-    const [activePage, setActivePage] = useState('transactions'); // 'transactions', 'vendors', 'cooks', 'analytics', 'policy'
+    const VALID_PAGES = ['transactions', 'vendors', 'cooks', 'analytics', 'policy'];
+    const HASH_TO_PAGE = { orders: 'transactions', transactions: 'transactions', vendors: 'vendors', cooks: 'cooks', analytics: 'analytics', policy: 'policy' };
+    const PAGE_TO_HASH = { transactions: 'orders', vendors: 'vendors', cooks: 'cooks', analytics: 'analytics', policy: 'policy' };
+
+    const getPageFromHash = useCallback(() => {
+      const raw = window.location.hash.replace('#', '').toLowerCase();
+      return HASH_TO_PAGE[raw] || 'transactions';
+    }, []);
+
+    const [activePage, setActivePage] = useState(() => getPageFromHash());
     const [currentTab, setCurrentTab] = useState(() => localStorage.getItem('selectedTab') || 'April 26');
     const [availableTabs, setAvailableTabs] = useState(['April 26']);
     const [syncStatus, setSyncStatus] = useState({ mode: 'loading', spreadsheet_title: '', isSyncing: false });
@@ -3995,11 +4004,56 @@ window.KitchenComponents.App = (() => {
     const [isTabPending, startTabTransition] = useTransition();
     const [isRefreshing, startRefreshTransition] = useTransition();
 
+    // "Press back again to exit" guard ref
+    const backExitTimerRef = React.useRef(null);
+
     const handleSelectPage = useCallback((newPage) => {
+      if (newPage === activePage) return;
+      // Push new hash onto history stack so the back button works
+      window.history.pushState({ page: newPage }, '', '#' + PAGE_TO_HASH[newPage]);
       startNavTransition(() => {
         setActivePage(newPage);
       });
-    }, []);
+    }, [activePage]);
+
+    // Listen for browser / Android back button (popstate)
+    useEffect(() => {
+      // Set initial hash if missing
+      if (!window.location.hash) {
+        window.history.replaceState({ page: 'transactions' }, '', '#orders');
+      }
+
+      const onPopState = (e) => {
+        const page = e.state?.page || getPageFromHash();
+        if (VALID_PAGES.includes(page)) {
+          startNavTransition(() => {
+            setActivePage(page);
+          });
+        } else {
+          // We're at the very first history entry — "press back again to exit"
+          const isStandalone = window.matchMedia('(display-mode: standalone)').matches
+            || window.navigator.standalone === true;
+
+          if (isStandalone) {
+            if (backExitTimerRef.current) {
+              // Second press within 2s — let the browser close / go back
+              clearTimeout(backExitTimerRef.current);
+              backExitTimerRef.current = null;
+              return; // allow default
+            }
+            // First press — warn and push a guard state
+            window.history.pushState({ page: activePage }, '', '#' + PAGE_TO_HASH[activePage]);
+            window.showToast && window.showToast('Press back again to exit', 'info');
+            backExitTimerRef.current = setTimeout(() => {
+              backExitTimerRef.current = null;
+            }, 2000);
+          }
+        }
+      };
+
+      window.addEventListener('popstate', onPopState);
+      return () => window.removeEventListener('popstate', onPopState);
+    }, [activePage, getPageFromHash]);
 
     // -------------------------------------------------------------------------
     // Data States
