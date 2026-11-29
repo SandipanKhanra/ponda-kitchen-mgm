@@ -76,6 +76,10 @@ window.KitchenComponents.App = (() => {
     const [availableTabs, setAvailableTabs] = useState(['April 26']);
     const [syncStatus, setSyncStatus] = useState({ mode: 'loading', spreadsheet_title: '', isSyncing: false });
 
+    useEffect(() => {
+      window.scrollTo(0, 0);
+    }, [activePage, currentTab]);
+
     // React 19 Concurrent Transitions
     const [isNavPending, startNavTransition] = useTransition();
     const [isTabPending, startTabTransition] = useTransition();
@@ -573,7 +577,7 @@ window.KitchenComponents.App = (() => {
         {/* Main Content Area */}
         <main className="main-container">
           {/* Live Sync Banner */}
-          <SyncBanner syncStatus={syncStatus} currentTab={currentTab} />
+          <SyncBanner syncStatus={syncStatus} />
 
           {/* PAGE 1: Orders & Sponsors */}
           {activePage === 'transactions' && (

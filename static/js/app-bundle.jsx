@@ -454,15 +454,10 @@ window.KitchenComponents = window.KitchenComponents || {};
 window.KitchenComponents.SyncBanner = (() => {
   const { React } = window;
 
-  function SyncBanner({ syncStatus, currentTab }) {
-    const isGoogle = syncStatus.mode === 'google_sheets';
+  function SyncBanner({ syncStatus }) {
     const isLocal = syncStatus.mode === 'local_excel';
 
-    if (!isGoogle && !isLocal) return null;
-
-    const bg = isGoogle ? 'var(--success-bg)' : 'var(--warning-bg)';
-    const borderColor = isGoogle ? '#a7f3d0' : '#fde68a';
-    const textColor = isGoogle ? '#065f46' : '#92400e';
+    if (!isLocal) return null;
 
     return (
       <section
@@ -470,9 +465,9 @@ window.KitchenComponents.SyncBanner = (() => {
         className="info-banner"
         style={{
           display: 'flex',
-          backgroundColor: bg,
-          borderColor: borderColor,
-          color: textColor
+          backgroundColor: 'var(--warning-bg)',
+          borderColor: '#fde68a',
+          color: '#92400e'
         }}
       >
         <div className="banner-content">
@@ -481,30 +476,10 @@ window.KitchenComponents.SyncBanner = (() => {
             <polyline points="12 6 12 12 16 14" />
           </svg>
           <div id="bannerText">
-            {isGoogle ? (
-              <span>
-                <strong>Live Sync Active:</strong> Changes sync instantly with <em>&quot;{syncStatus.spreadsheet_title || 'Kitchen Accountability'}&quot;</em> ({currentTab}).
-              </span>
-            ) : (
-              <span>
-                <strong>Local Excel Mode:</strong> Synchronized with local database.xlsx file.
-              </span>
-            )}
+            <span>
+              <strong>Local Excel Mode:</strong> Synchronized with local database.xlsx file.
+            </span>
           </div>
-        </div>
-        <div id="bannerActionContainer">
-          {isGoogle && syncStatus.google_sheet_url && (
-            <a
-              id="sheetLinkBtn"
-              href={syncStatus.google_sheet_url}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-secondary btn-sm"
-              style={{ textDecoration: 'none' }}
-            >
-              Open Google Sheet ↗
-            </a>
-          )}
         </div>
       </section>
     );
@@ -4004,6 +3979,10 @@ window.KitchenComponents.App = (() => {
     const [availableTabs, setAvailableTabs] = useState(['April 26']);
     const [syncStatus, setSyncStatus] = useState({ mode: 'loading', spreadsheet_title: '', isSyncing: false });
 
+    useEffect(() => {
+      window.scrollTo(0, 0);
+    }, [activePage, currentTab]);
+
     // React 19 Concurrent Transitions
     const [isNavPending, startNavTransition] = useTransition();
     const [isTabPending, startTabTransition] = useTransition();
@@ -4501,7 +4480,7 @@ window.KitchenComponents.App = (() => {
         {/* Main Content Area */}
         <main className="main-container">
           {/* Live Sync Banner */}
-          <SyncBanner syncStatus={syncStatus} currentTab={currentTab} />
+          <SyncBanner syncStatus={syncStatus} />
 
           {/* PAGE 1: Orders & Sponsors */}
           {activePage === 'transactions' && (
