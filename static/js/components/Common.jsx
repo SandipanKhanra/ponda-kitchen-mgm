@@ -47,7 +47,7 @@ window.KitchenComponents.Common = (() => {
     );
   }
 
-  function StatusBadge({ mode, spreadsheetTitle, isSyncing }) {
+  function StatusBadge({ mode, isSyncing }) {
     let badgeClass = 'status-badge status-loading';
     let text = 'Connecting...';
 
@@ -56,7 +56,7 @@ window.KitchenComponents.Common = (() => {
       text = 'Syncing Google Sheets...';
     } else if (mode === 'google_sheets') {
       badgeClass = 'status-badge status-google';
-      text = `Google Sheets: ${spreadsheetTitle || 'Connected'}`;
+      text = 'Connected';
     } else if (mode === 'local_excel') {
       badgeClass = 'status-badge status-excel';
       text = 'Local Excel Mode';

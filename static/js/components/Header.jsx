@@ -69,7 +69,6 @@ window.KitchenComponents.Header = (() => {
           {/* Connection Status Badge */}
           <StatusBadge
             mode={syncStatus.mode}
-            spreadsheetTitle={syncStatus.spreadsheet_title}
             isSyncing={syncStatus.isSyncing}
           />
 

@@ -25,6 +25,13 @@
     padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
   }
 
+  .back-to-top-btn {
+    right: 1rem;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    width: 42px;
+    height: 42px;
+  }
+
   .topbar {
     padding: 0.75rem 1rem;
     flex-wrap: wrap;

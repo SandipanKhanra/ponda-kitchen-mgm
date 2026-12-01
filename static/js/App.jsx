@@ -19,7 +19,6 @@ window.KitchenComponents.App = (() => {
   const KC = window.KitchenComponents || {};
   const Header = KC.Header?.Header || KC.Header || (() => null);
   const Navigation = KC.Navigation?.Navigation || KC.Navigation || (() => null);
-  const SyncBanner = KC.SyncBanner?.SyncBanner || KC.SyncBanner || (() => null);
   const ToastContainer = KC.Toast?.ToastContainer || KC.ToastContainer || (() => null);
   const StatsCards = KC.Orders?.StatsCards?.StatsCards || KC.Orders?.StatsCards || KC.StatsCards || (() => null);
   const OrdersToolbar = KC.Orders?.OrdersToolbar?.OrdersToolbar || KC.Orders?.OrdersToolbar || KC.OrdersToolbar || (() => null);
@@ -60,9 +59,8 @@ window.KitchenComponents.App = (() => {
     }, [theme]);
 
     // -------------------------------------------------------------------------
-    // Global Navigation & Tab State  (Hash-Based Routing for Back Button)
+    // Global Navigation & Tab State (Hash-Based Tab Routing)
     // -------------------------------------------------------------------------
-    const VALID_PAGES = ['transactions', 'vendors', 'cooks', 'analytics', 'policy'];
     const HASH_TO_PAGE = { orders: 'transactions', transactions: 'transactions', vendors: 'vendors', cooks: 'cooks', analytics: 'analytics', policy: 'policy' };
     const PAGE_TO_HASH = { transactions: 'orders', vendors: 'vendors', cooks: 'cooks', analytics: 'analytics', policy: 'policy' };
 
@@ -75,66 +73,50 @@ window.KitchenComponents.App = (() => {
     const [currentTab, setCurrentTab] = useState(() => localStorage.getItem('selectedTab') || 'April 26');
     const [availableTabs, setAvailableTabs] = useState(['April 26']);
     const [syncStatus, setSyncStatus] = useState({ mode: 'loading', spreadsheet_title: '', isSyncing: false });
+    const [showBackToTop, setShowBackToTop] = useState(false);
 
     useEffect(() => {
       window.scrollTo(0, 0);
     }, [activePage, currentTab]);
+
+    useEffect(() => {
+      const handleScroll = () => {
+        setShowBackToTop(window.scrollY > 480);
+      };
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+      return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    const handleBackToTop = useCallback(() => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({
+        top: 0,
+        behavior: reduceMotion ? 'auto' : 'smooth'
+      });
+    }, []);
 
     // React 19 Concurrent Transitions
     const [isNavPending, startNavTransition] = useTransition();
     const [isTabPending, startTabTransition] = useTransition();
     const [isRefreshing, startRefreshTransition] = useTransition();
 
-    // "Press back again to exit" guard ref
-    const backExitTimerRef = React.useRef(null);
-
     const handleSelectPage = useCallback((newPage) => {
       if (newPage === activePage) return;
-      // Push new hash onto history stack so the back button works
-      window.history.pushState({ page: newPage }, '', '#' + PAGE_TO_HASH[newPage]);
+      window.history.replaceState({ page: newPage }, '', '#' + PAGE_TO_HASH[newPage]);
       startNavTransition(() => {
         setActivePage(newPage);
       });
     }, [activePage]);
 
-    // Listen for browser / Android back button (popstate)
     useEffect(() => {
-      // Set initial hash if missing
-      if (!window.location.hash) {
-        window.history.replaceState({ page: 'transactions' }, '', '#orders');
-      }
-
-      const onPopState = (e) => {
-        const page = e.state?.page || getPageFromHash();
-        if (VALID_PAGES.includes(page)) {
-          startNavTransition(() => {
-            setActivePage(page);
-          });
-        } else {
-          // We're at the very first history entry — "press back again to exit"
-          const isStandalone = window.matchMedia('(display-mode: standalone)').matches
-            || window.navigator.standalone === true;
-
-          if (isStandalone) {
-            if (backExitTimerRef.current) {
-              // Second press within 2s — let the browser close / go back
-              clearTimeout(backExitTimerRef.current);
-              backExitTimerRef.current = null;
-              return; // allow default
-            }
-            // First press — warn and push a guard state
-            window.history.pushState({ page: activePage }, '', '#' + PAGE_TO_HASH[activePage]);
-            window.showToast && window.showToast('Press back again to exit', 'info');
-            backExitTimerRef.current = setTimeout(() => {
-              backExitTimerRef.current = null;
-            }, 2000);
-          }
-        }
-      };
-
-      window.addEventListener('popstate', onPopState);
-      return () => window.removeEventListener('popstate', onPopState);
-    }, [activePage, getPageFromHash]);
+      window.history.replaceState(
+        { page: activePage },
+        '',
+        `${window.location.pathname}${window.location.search}#${PAGE_TO_HASH[activePage]}`
+      );
+    }, []);
 
     // -------------------------------------------------------------------------
     // Data States
@@ -576,9 +558,6 @@ window.KitchenComponents.App = (() => {
 
         {/* Main Content Area */}
         <main className="main-container">
-          {/* Live Sync Banner */}
-          <SyncBanner syncStatus={syncStatus} />
-
           {/* PAGE 1: Orders & Sponsors */}
           {activePage === 'transactions' && (
             <div id="pageTransactions" className="app-page active">
@@ -726,6 +705,20 @@ window.KitchenComponents.App = (() => {
             <PolicySection />
           )}
         </main>
+
+        {showBackToTop && (
+          <button
+            type="button"
+            className="back-to-top-btn"
+            aria-label="Back to top"
+            title="Back to top"
+            onClick={handleBackToTop}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" aria-hidden="true">
+              <polyline points="18 15 12 9 6 15" />
+            </svg>
+          </button>
+        )}
 
         {/* Global Toast Container */}
         <ToastContainer />
