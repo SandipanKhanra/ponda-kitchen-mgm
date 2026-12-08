@@ -67,6 +67,23 @@ window.KitchenConstants = (() => {
     return str;
   }
 
+  function formatDate(dateValue) {
+    if (!dateValue) return "—";
+
+    const dateString = String(dateValue).trim();
+    const isoDate = dateString.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:$|T)/);
+    if (isoDate) {
+      return `${isoDate[3].padStart(2, "0")}/${isoDate[2].padStart(2, "0")}/${isoDate[1]}`;
+    }
+
+    const sheetDate = dateString.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if (sheetDate) {
+      return `${sheetDate[1].padStart(2, "0")}/${sheetDate[2].padStart(2, "0")}/${sheetDate[3]}`;
+    }
+
+    return dateString;
+  }
+
   function calculateIncentiveClient(devotees, menuType) {
     const dev = parseInt(devotees, 10);
     if (isNaN(dev) || dev <= 0 || !menuType) return 0;
@@ -107,6 +124,7 @@ window.KitchenConstants = (() => {
     formatCurrency,
     toIsoDate,
     toSheetDate,
+    formatDate,
     calculateIncentiveClient,
     calculateOrderPricingClient
   };

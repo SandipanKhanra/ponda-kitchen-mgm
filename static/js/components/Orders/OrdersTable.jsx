@@ -7,7 +7,7 @@ window.KitchenComponents.Orders = window.KitchenComponents.Orders || {};
 
 window.KitchenComponents.Orders.OrdersTable = (() => {
   const { React } = window;
-  const { formatCurrency } = window.KitchenConstants;
+  const { formatCurrency, formatDate } = window.KitchenConstants;
   const Common = window.KitchenComponents?.Common || window.KitchenComponents || {};
   const TypeBadge = Common.TypeBadge || (() => null);
   const PaymentBadge = Common.PaymentBadge || (() => null);
@@ -80,7 +80,7 @@ window.KitchenComponents.Orders.OrdersTable = (() => {
                 return (
                   <tr key={r.id}>
                     <td>
-                      <span className="order-date-text">{r.date}</span>
+                      <span className="order-date-text">{formatDate(r.date)}</span>
                     </td>
                     <td>
                       <div className="order-person-name">{r.person_name}</div>

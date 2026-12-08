@@ -1070,7 +1070,7 @@ window.KitchenComponents.Orders = window.KitchenComponents.Orders || {};
 
 window.KitchenComponents.Orders.OrdersTable = (() => {
   const { React } = window;
-  const { formatCurrency } = window.KitchenConstants;
+  const { formatCurrency, formatDate } = window.KitchenConstants;
   const Common = window.KitchenComponents?.Common || window.KitchenComponents || {};
   const TypeBadge = Common.TypeBadge || (() => null);
   const PaymentBadge = Common.PaymentBadge || (() => null);
@@ -1143,7 +1143,7 @@ window.KitchenComponents.Orders.OrdersTable = (() => {
                 return (
                   <tr key={r.id}>
                     <td>
-                      <span className="order-date-text">{r.date}</span>
+                      <span className="order-date-text">{formatDate(r.date)}</span>
                     </td>
                     <td>
                       <div className="order-person-name">{r.person_name}</div>
@@ -1232,7 +1232,7 @@ window.KitchenComponents.Orders = window.KitchenComponents.Orders || {};
 
 window.KitchenComponents.Orders.OrdersMobileCards = (() => {
   const { React } = window;
-  const { formatCurrency } = window.KitchenConstants;
+  const { formatCurrency, formatDate } = window.KitchenConstants;
   const Common = window.KitchenComponents?.Common || window.KitchenComponents || {};
   const TypeBadge = Common.TypeBadge || (() => null);
   const PaymentBadge = Common.PaymentBadge || (() => null);
@@ -1275,7 +1275,7 @@ window.KitchenComponents.Orders.OrdersMobileCards = (() => {
                 <div>
                   <div className="record-card-title">{r.person_name}</div>
                   <div className="record-card-meta">
-                    <span>{r.date}</span>
+                    <span>{formatDate(r.date)}</span>
                     <span>&bull;</span>
                     <span>{r.program || 'General'}</span>
                   </div>
@@ -1486,7 +1486,7 @@ window.KitchenComponents.Vendors = window.KitchenComponents.Vendors || {};
 
 window.KitchenComponents.Vendors.VendorSection = (() => {
   const { React } = window;
-  const { formatCurrency } = window.KitchenConstants || {};
+  const { formatCurrency, formatDate } = window.KitchenConstants || {};
   const TableLoadingCell =
     window.KitchenComponents?.Common?.TableLoadingCell ||
     window.KitchenComponents?.TableLoadingCell ||
@@ -1950,7 +1950,7 @@ window.KitchenComponents.Vendors.VendorSection = (() => {
                             color: "var(--text-muted)",
                           }}
                         >
-                          {e.date || "—"}
+                          {formatDate(e.date)}
                         </span>
                       </td>
                       <td>
@@ -2832,6 +2832,7 @@ window.KitchenComponents.Orders = window.KitchenComponents.Orders || {};
   const { useState, useEffect } = React;
   const {
     formatCurrency,
+    formatDate,
     toIsoDate,
     toSheetDate,
     calculateIncentiveClient,
@@ -3269,7 +3270,7 @@ window.KitchenComponents.Orders = window.KitchenComponents.Orders || {};
               Are you sure you want to remove this record from the sheet?
             </p>
             <div style={{ background: 'var(--border-subtle)', padding: '0.85rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)' }}>
-              <strong>{record.person_name}</strong> &bull; ₹{formatCurrency(record.amount)} ({record.date})
+              <strong>{record.person_name}</strong> &bull; ₹{formatCurrency(record.amount)} ({formatDate(record.date)})
             </div>
           </div>
           <div className="dialog-footer">
@@ -3309,6 +3310,7 @@ window.KitchenComponents.Vendors = window.KitchenComponents.Vendors || {};
   const { useState, useEffect } = React;
   const {
     formatCurrency,
+    formatDate,
     toIsoDate,
     toSheetDate
   } = window.KitchenConstants;
@@ -3583,7 +3585,7 @@ window.KitchenComponents.Vendors = window.KitchenComponents.Vendors || {};
                   ) : (
                     bills.map((b) => (
                       <tr key={b.id}>
-                        <td>{b.date || '—'}</td>
+                        <td>{formatDate(b.date)}</td>
                         <td>{b.notes || 'Grocery bill'}</td>
                         <td><span className="amount-display">₹{formatCurrency(b.amount)}</span></td>
                         <td className="text-right">

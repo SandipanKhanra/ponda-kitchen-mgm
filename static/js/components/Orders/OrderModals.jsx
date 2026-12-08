@@ -11,6 +11,7 @@ window.KitchenComponents.Orders = window.KitchenComponents.Orders || {};
   const { useState, useEffect } = React;
   const {
     formatCurrency,
+    formatDate,
     toIsoDate,
     toSheetDate,
     calculateIncentiveClient,
@@ -448,7 +449,7 @@ window.KitchenComponents.Orders = window.KitchenComponents.Orders || {};
               Are you sure you want to remove this record from the sheet?
             </p>
             <div style={{ background: 'var(--border-subtle)', padding: '0.85rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)' }}>
-              <strong>{record.person_name}</strong> &bull; ₹{formatCurrency(record.amount)} ({record.date})
+              <strong>{record.person_name}</strong> &bull; ₹{formatCurrency(record.amount)} ({formatDate(record.date)})
             </div>
           </div>
           <div className="dialog-footer">

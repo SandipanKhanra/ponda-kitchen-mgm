@@ -7,7 +7,7 @@ window.KitchenComponents.Orders = window.KitchenComponents.Orders || {};
 
 window.KitchenComponents.Orders.OrdersMobileCards = (() => {
   const { React } = window;
-  const { formatCurrency } = window.KitchenConstants;
+  const { formatCurrency, formatDate } = window.KitchenConstants;
   const Common = window.KitchenComponents?.Common || window.KitchenComponents || {};
   const TypeBadge = Common.TypeBadge || (() => null);
   const PaymentBadge = Common.PaymentBadge || (() => null);
@@ -50,7 +50,7 @@ window.KitchenComponents.Orders.OrdersMobileCards = (() => {
                 <div>
                   <div className="record-card-title">{r.person_name}</div>
                   <div className="record-card-meta">
-                    <span>{r.date}</span>
+                    <span>{formatDate(r.date)}</span>
                     <span>&bull;</span>
                     <span>{r.program || 'General'}</span>
                   </div>

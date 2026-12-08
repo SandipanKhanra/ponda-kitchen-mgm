@@ -11,6 +11,7 @@ window.KitchenComponents.Vendors = window.KitchenComponents.Vendors || {};
   const { useState, useEffect } = React;
   const {
     formatCurrency,
+    formatDate,
     toIsoDate,
     toSheetDate
   } = window.KitchenConstants;
@@ -285,7 +286,7 @@ window.KitchenComponents.Vendors = window.KitchenComponents.Vendors || {};
                   ) : (
                     bills.map((b) => (
                       <tr key={b.id}>
-                        <td>{b.date || '—'}</td>
+                        <td>{formatDate(b.date)}</td>
                         <td>{b.notes || 'Grocery bill'}</td>
                         <td><span className="amount-display">₹{formatCurrency(b.amount)}</span></td>
                         <td className="text-right">

@@ -7,7 +7,7 @@ window.KitchenComponents.Vendors = window.KitchenComponents.Vendors || {};
 
 window.KitchenComponents.Vendors.VendorSection = (() => {
   const { React } = window;
-  const { formatCurrency } = window.KitchenConstants || {};
+  const { formatCurrency, formatDate } = window.KitchenConstants || {};
   const TableLoadingCell =
     window.KitchenComponents?.Common?.TableLoadingCell ||
     window.KitchenComponents?.TableLoadingCell ||
@@ -471,7 +471,7 @@ window.KitchenComponents.Vendors.VendorSection = (() => {
                             color: "var(--text-muted)",
                           }}
                         >
-                          {e.date || "—"}
+                          {formatDate(e.date)}
                         </span>
                       </td>
                       <td>
