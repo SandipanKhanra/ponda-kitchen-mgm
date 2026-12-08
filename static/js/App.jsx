@@ -51,12 +51,13 @@ window.KitchenComponents.App = (() => {
     });
 
     const toggleTheme = useCallback(() => {
-      const nextTheme = theme === 'dark' ? 'light' : 'dark';
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
       setTheme(nextTheme);
       document.documentElement.setAttribute('data-theme', nextTheme);
       localStorage.setItem('theme', nextTheme);
       window.showToast(nextTheme === 'dark' ? 'Night mode enabled' : 'Day mode enabled', 'success');
-    }, [theme]);
+    }, []);
 
     // -------------------------------------------------------------------------
     // Global Navigation & Tab State (Hash-Based Tab Routing)

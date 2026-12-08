@@ -77,6 +77,7 @@ window.KitchenComponents.Header = (() => {
             id="themeToggleBtn"
             type="button"
             className="theme-toggle-btn"
+            aria-pressed={theme === 'dark'}
             aria-label={theme === 'dark' ? 'Switch to day mode' : 'Switch to night mode'}
             title={theme === 'dark' ? 'Switch to day mode' : 'Switch to night mode'}
             onClick={onThemeToggle}
