@@ -2,7 +2,7 @@
 // Kitchen Accountability ERP — Service Worker (Cache-First for Shell, Network-First for API)
 // =============================================================================
 
-const CACHE_NAME = 'kitchen-erp-v1';
+const CACHE_NAME = 'kitchen-erp-v2';
 
 // App shell resources to pre-cache on install
 const APP_SHELL = [

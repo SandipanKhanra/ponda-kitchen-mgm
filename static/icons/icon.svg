@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3730a3" />
+      <stop offset="50%" stop-color="#4f46e5" />
+      <stop offset="100%" stop-color="#7c3aed" />
+    </linearGradient>
+    <radialGradient id="glowGrad" cx="30%" cy="22%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a" />
+      <stop offset="50%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#eef2ff" />
+    </linearGradient>
+    <filter id="dropShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1e1b4b" flood-opacity="0.35" />
+    </filter>
+    <filter id="badgeShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1e1b4b" flood-opacity="0.38" />
+    </filter>
+  </defs>
+
+  <!-- Full-bleed gradient background (maskable safe) -->
+  <rect width="512" height="512" fill="url(#bgGrad)" />
+  <rect width="512" height="512" fill="url(#glowGrad)" />
+
+  <!-- Subtle decorative ledger grid lines -->
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="2">
+    <line x1="0" y1="128" x2="512" y2="128" />
+    <line x1="0" y1="256" x2="512" y2="256" />
+    <line x1="0" y1="384" x2="512" y2="384" />
+    <line x1="128" y1="0" x2="128" y2="512" />
+    <line x1="256" y1="0" x2="256" y2="512" />
+    <line x1="384" y1="0" x2="384" y2="512" />
+  </g>
+
+  <!-- Central Emblem (fits inside 80% maskable safe zone) -->
+  <g filter="url(#dropShadow)">
+    <!-- Chef's Toque (Kitchen symbol) -->
+    <path
+      d="M 176 232
+         C 148 232, 134 208, 140 182
+         C 145 160, 166 148, 188 154
+         C 198 122, 226 106, 256 106
+         C 286 106, 314 122, 324 154
+         C 346 148, 367 160, 372 182
+         C 378 208, 364 232, 336 232 Z"
+      fill="url(#cardGrad)"
+    />
+    <!-- Subtle chef hat pleats -->
+    <path
+      d="M 218 168 Q 222 195 224 218 M 256 156 L 256 218 M 294 168 Q 290 195 288 218"
+      stroke="#c7d2fe"
+      stroke-width="6"
+      stroke-linecap="round"
+      fill="none"
+    />
+
+    <!-- Warm Gold Band separating kitchen & ledger -->
+    <rect x="172" y="238" width="168" height="20" rx="8" fill="url(#goldGrad)" />
+
+    <!-- Ledger / Account Card -->
+    <rect x="166" y="266" width="180" height="126" rx="18" fill="url(#cardGrad)" />
+
+    <!-- Ledger rows (Accountability entries) -->
+    <rect x="190" y="290" width="82" height="11" rx="5.5" fill="#6366f1" opacity="0.85" />
+    <rect x="190" y="315" width="82" height="10" rx="5" fill="#a5b4fc" />
+    <rect x="190" y="339" width="76" height="10" rx="5" fill="#a5b4fc" />
+    <rect x="190" y="363" width="96" height="10" rx="5" fill="#c7d2fe" />
+
+    <!-- Mini rising accountability bars on ledger -->
+    <rect x="288" y="302" width="10" height="16" rx="3" fill="#818cf8" />
+    <rect x="303" y="294" width="10" height="24" rx="3" fill="#6366f1" />
+    <rect x="318" y="284" width="10" height="34" rx="3" fill="#10b981" />
+  </g>
+
+  <!-- Gold Rupee / Accounting Coin Badge -->
+  <g filter="url(#badgeShadow)">
+    <circle cx="342" cy="372" r="42" fill="url(#goldGrad)" stroke="#ffffff" stroke-width="5" />
+    <!-- Crisp vector Rupee symbol (₹) -->
+    <path
+      d="M 326 352 H 358
+         M 326 364 H 358
+         M 332 352 H 340 C 350 352, 353 364, 342 372 L 327 372 L 348 394"
+      stroke="#ffffff"
+      stroke-width="6.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      fill="none"
+    />
+  </g>
+</svg>
